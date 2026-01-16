@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract StudentRegistry {
+
+    struct Student {
+        uint rollNo;
+        string name;
+        bool exists;
+    }
+
+    // rollNo => Student
+    mapping(uint => Student) private students;
+
+    // Add a new student
+    function addStudent(uint _rollNo, string memory _name) public {
+        require(!students[_rollNo].exists, "Student already exists");
+
+        students[_rollNo] = Student(_rollNo, _name, true);
+    }
+
+    // Update student name
+    function updateStudent(uint _rollNo, string memory _name) public {
+        require(students[_rollNo].exists, "Student does not exist");
+
+        students[_rollNo].name = _name;
+    }
+
+    // Get student details
+    function getStudent(uint _rollNo) public view returns (uint, string memory) {
+        require(students[_rollNo].exists, "Student not found");
+
+        Student memory s = students[_rollNo];
+        return (s.rollNo, s.name);
+    }
+}
